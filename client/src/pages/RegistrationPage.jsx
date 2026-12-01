@@ -30,7 +30,9 @@ const RegistrationPage = () => {
                 password: "",
                 confirmPassword: "",
             })
-
+            setTimeout(() => {
+                navigate("/login")
+            }, 2000);
         } catch (error) {
             toast.error(error.response.data.message)
         }
