@@ -3,12 +3,12 @@ const nodemailer = require("nodemailer");
 const pattern = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
 
 const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
+  service: "gmail",
   port: 587,
   secure: false, // use STARTTLS (upgrade connection to TLS after connecting)
   auth: {
     user: "imamprogrammer09@gmail.com",
-    pass: "rtfgyjcxuzyclpty",
+    pass: "dwokmyyzepuqjqxd",
   },
 });
 const registrationController = async (req, res) => {
@@ -58,7 +58,7 @@ const registrationController = async (req, res) => {
     email: email,
     password: password,
   });
-  data.save();
+  await data.save();
   res.status(200).json({
     success: true,
     message: "Registration Successfully done",
@@ -74,48 +74,71 @@ const registrationController = async (req, res) => {
     });
   } catch (err) {
     console.error("Error while sending mail:", err);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
   }
 };
 
 const loginController = async (req, res) => {
-  const { email, password } = req.body;
-  const EmailData= await User.findOne({email})
-    const PasswordData= await User.findOne({password})
-  const errors = {};
-  if (!email || !password) {
-    if (!email) errors.email = "email is required";
-    if (!password) errors.password = "password is required";
-    return res.status(400).json({
-      success: false,
-      message: errors,
-    });
-  }
+  try {
+    const { email, password } = req.body;
 
-  if(!EmailData || !PasswordData){
-    if(!EmailData)errors.email="email not match"
-    if(!PasswordData)errors.password="password not match"
-    return res.status(400).json({
-      success:false,
-      message:errors
-    })
-  }
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and password are required",
+      });
+    }
 
-  if(EmailData.email==email && PasswordData.password==password){
-    res.send("Login successfully")
-  }
+    const EmailData = await User.findOne({ email });
 
+    if (!EmailData) {
+      return res.status(400).json({
+        success: false,
+        message: "Email not found",
+      });
+    }
 
-  const now = new Date().toLocaleTimeString();
-   try {
+    if (EmailData.password !== password) {
+      return res.status(400).json({
+        success: false,
+        message: "Incorrect password",
+      });
+    }
+
+    // Only successful login sends email
+    const now = new Date().toLocaleString();
+
     await transporter.sendMail({
-      from: '"Md.Imam" <imamprogrammer09@gmail.com>', 
-      to: email, 
-      subject: "login info", 
-
-      html: `<body style="margin:0;padding:0;background:#f4f4f7;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="padding:30px 10px;background:#f4f4f7;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;"><tr><td align="center" style="background:#2563eb;padding:35px 20px;color:#ffffff;"><h1 style="margin:0;font-size:28px;">Login Successful! 🎉</h1><p style="margin:10px 0 0;font-size:15px;">Welcome back to your account.<tr><td style="padding:35px 30px;color:#333333;"><h2>Hello, ${EmailData.name}! 👋</h2><p style="font-size:15px;line-height:1.7;color:#555;">We're glad to see you again! You have successfully logged in to <strong>Foodlover</strong>.<p style="font-size:15px;line-height:1.7;color:#555;">Here are your recent login details:</p><table width="100%" cellpadding="12" cellspacing="0" style="background:#f8fafc;border-radius:8px;"><tr><td><strong>Login Information</strong><p>Email: ${EmailData.email}<p>Status: <strong style="color:#16a34a;">Successful</strong><p>Login Time: ${now}</table><table align="center" cellpadding="0" cellspacing="0" style="margin:30px auto;"><tr><td bgcolor="#2563eb" style="border-radius:6px;"><a href=${"https://github.com/"} style="display:inline-block;padding:14px 30px; color:#ffffff;text-decoration:none; font-weight:bold;">Visit Dashboard</a></table><table width="100%" cellpadding="15" cellspacing="0" style="background:#fff7ed;border-radius:8px;"><tr><td><strong style="color:#c2410c;">Security Notice ⚠️</strong><p style="font-size:14px;line-height:1.7;color:#666;">If you didn't perform this login, please change your password immediately and secure your account.</table><p style="margin-top:30px;line-height:1.7;">Best Regards,<br><strong>Foodlover Team</strong><tr><td align="center" style="background:#f8fafc;padding:20px; color:#999;font-size:12px;">© 2026 Foodlover. All rights reserved.<br><br>This is an automated email. Please do not reply.</table></table>`, // HTML body
+      from: "Md.Imam",
+      to: email,
+      subject: "Login Successful",
+      html: `
+        <h1>Login Successful!</h1>
+        <h2>Hello, ${EmailData.name}!</h2>
+        <p>Your login was successful.</p>
+        <p>Email: ${EmailData.email}</p>
+        <p>Login Time: ${now}</p>
+      `,
     });
-  } catch (err) {
-    console.error("Error while sending mail:", err);
+
+    return res.status(200).json({
+      success: true,
+      message: "Login successfully",
+      data: {
+        name: EmailData.name,
+        email: EmailData.email,
+      },
+    });
+  } catch (error) {
+    console.error("Login Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
   }
 };
 module.exports = { registrationController, loginController };
