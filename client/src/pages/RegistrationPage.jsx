@@ -10,17 +10,19 @@ const RegistrationPage = () => {
         email: "",
         password: "",
         confirmPassword: "",
+        terms: false
     });
     const navigate = useNavigate()
     const handleChange = (e) => {
         setFormData({
             ...formData,
-            [e.target.name]: e.target.value,
+            [e.target.name]:e.target.name=="terms"?!formData.terms: e.target.value,
         });
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        console.log(formData.terms)
         try {
             const data = await axios.post("http://localhost:5000/registration", formData)
             toast.success(data.data.message)
@@ -29,6 +31,7 @@ const RegistrationPage = () => {
                 email: "",
                 password: "",
                 confirmPassword: "",
+                terms: false
             })
             setTimeout(() => {
                 navigate("/login")
@@ -154,7 +157,9 @@ const RegistrationPage = () => {
                     <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-400">
                         <input
                             type="checkbox"
-                            required
+                            name="terms"
+                            onChange={handleChange}
+                            value={formData.terms}
                             className="mt-1 accent-cyan-400"
                         />
                         <span>

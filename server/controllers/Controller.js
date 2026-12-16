@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 const registrationController = async (req, res) => {
-  const { name, email, password, confirmPassword } = req.body;
+  const { name, email, password, confirmPassword,terms } = req.body;
   // this is for emply field errors==================================================
   const errors = {};
   if (!name || !email || !password || !confirmPassword) {
