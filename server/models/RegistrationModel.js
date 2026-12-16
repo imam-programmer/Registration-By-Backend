@@ -12,6 +12,18 @@ const registrationSchema= new Schema({
     }, password:{
         type:String,
         required:true
+    },
+    terms:{
+        type:Boolean,
+        default:false
+    },
+    verify:{
+        type:String,
+        enum:["verified","not-verified"],
+        default:"not-verified"
+    },
+    otp:{
+        type:String
     }
 })
 module.exports=mongoose.model("User",registrationSchema)
