@@ -26,11 +26,11 @@ const LoginPage = () => {
         try {
 
             const data = await axios.post("http://localhost:5000/login", formData)
-           toast.success(data.data)
+           toast.success(data.data.message)
             setFormData({ email: "", password: "" })
         } catch (error) {
 
-        toast.error(error.response.data.message.password)
+        console.log(error.response)
         }
     };
 
@@ -43,6 +43,7 @@ const LoginPage = () => {
                 position="top-center"
                 reverseOrder={false}
             />
+          
             {/* Background Effects */}
             <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-cyan-500/20 blur-[120px]" />
 
