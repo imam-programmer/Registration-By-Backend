@@ -16,8 +16,7 @@ const OtpController=async(req,res)=>{
             message:"Otp is Invalid"
         })
     }else{
-        existing_otp.verify="verified";
-        existing_otp.save()
+       await User.findOneAndUpdate({otp:otp},{otp:"",verify:"verified"})
         return res.status(200).json({
             success:true,
             message:"Verified done"
