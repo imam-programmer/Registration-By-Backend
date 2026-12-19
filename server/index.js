@@ -5,6 +5,7 @@ const mongodbConnection=require("./config/mongodbConfigaration");
 const loginController = require("./controllers/LoginController");
 const registrationController = require("./controllers/RegistrationController");
 const OtpController = require("./controllers/OtpController");
+const otpMiddleware = require("./middleware/otpMiddleware");
 
 const app = express();
 app.use(express.json());
@@ -13,7 +14,7 @@ mongodbConnection()
 
 
 app.post("/registration",registrationController);
-app.post("/verify-email/:token",OtpController)
+app.post("/verify-email/:token",otpMiddleware,OtpController)
 app.post("/login",loginController)
 const port=process.env.PORT || 5000
 app.listen(port, () => {

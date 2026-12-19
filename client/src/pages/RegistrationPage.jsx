@@ -22,7 +22,7 @@ const RegistrationPage = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(formData.terms)
+
         try {
             const data = await axios.post("http://localhost:5000/registration", formData)
             toast.success(data.data.message)
@@ -158,8 +158,8 @@ const RegistrationPage = () => {
                         <input
                             type="checkbox"
                             name="terms"
+                            checked={formData.terms}
                             onChange={handleChange}
-                            value={formData.terms}
                             className="mt-1 accent-cyan-400"
                         />
                         <span>
