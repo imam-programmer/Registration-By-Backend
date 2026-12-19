@@ -3,6 +3,7 @@ import axios from "axios";
 import React, { useState } from "react";
 import toast, { Toaster } from 'react-hot-toast';
 import { Link } from "react-router";
+import { Eye,EyeClosed } from 'lucide-react';
 
 
 const LoginPage = () => {
@@ -30,7 +31,7 @@ const LoginPage = () => {
             setFormData({ email: "", password: "" })
         } catch (error) {
 
-        console.log(error.response)
+       toast.error(error.response.data.message)
         }
     };
 
@@ -97,17 +98,13 @@ const LoginPage = () => {
                         </label>
 
                         <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400">
-                                ✉
-                            </span>
-
                             <input
                                 type="email"
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
                                 placeholder="you@example.com"
-                                className={`${inputStyle} pl-12`}
+                                className={`${inputStyle} pl-6`}
                                 required
                             />
                         </div>
@@ -122,18 +119,13 @@ const LoginPage = () => {
                         </label>
 
                         <div className="relative">
-
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400">
-                                🔒
-                            </span>
-
                             <input
                                 type={showPassword ? "text" : "password"}
                                 name="password"
                                 value={formData.password}
                                 onChange={handleChange}
                                 placeholder="Enter your password"
-                                className={`${inputStyle} pl-12 pr-20`}
+                                className={`${inputStyle} pl-6 pr-20`}
                                 required
                             />
 
@@ -142,7 +134,7 @@ const LoginPage = () => {
                                 onClick={() => setShowPassword(!showPassword)}
                                 className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-cyan-400 transition hover:text-white"
                             >
-                                {showPassword ? "HIDE" : "SHOW"}
+                                {showPassword ? <EyeClosed /> : <Eye />}
                             </button>
 
                         </div>
