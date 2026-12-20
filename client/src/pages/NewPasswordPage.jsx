@@ -15,9 +15,8 @@ const NewPasswordPage = () => {
 
     const [loading, setLoading] = useState(false);
 
-    const { token } = useParams();
-    const navigate = useNavigate();
-
+    const params = useParams();
+    const token = params.id
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -40,13 +39,7 @@ const NewPasswordPage = () => {
             setLoading(true);
 
             const res = await axios.post(
-                "http://localhost:5000/reset-password",
-                {
-                    token,
-                    password: formData.password,
-                    confirmPassword: formData.confirmPassword
-                }
-            );
+                `http://localhost:5000/forgot-password/${token}`, formData);
 
             toast.success(res.data.message);
 
