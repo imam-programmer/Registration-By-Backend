@@ -92,7 +92,6 @@ const EmailVerify = () => {
             );
 
             toast.success(response.data.message);
-            // setTimer(60);
             setOtp(["", "", "", "", "", ""]);
             inputRefs.current[0]?.focus();
 
