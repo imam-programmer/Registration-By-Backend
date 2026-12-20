@@ -42,8 +42,12 @@ const ForgotPasswordController = async (req, res) => {
       from: "Md.Imam",
       to: email,
       subject: "Reset Password",
-      html: `<a href="http://localhost:5173/email-verify/${token}">Reset password</a>`, // HTML body
+      html: `<a href="http://localhost:5173/email-verify/${token}">Click here for reset password</a>`, // HTML body
     });
+    res.status(200).json({
+      success:true,
+      message:"Check your mail"
+    })
   } catch (err) {
     console.error("Error while sending mail:", err);
     res.status(500).json({
