@@ -2,12 +2,13 @@
 import axios from "axios";
 import React, { useState } from "react";
 import toast, { Toaster } from 'react-hot-toast';
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Eye,EyeClosed } from 'lucide-react';
 
 
 const LoginPage = () => {
     const [showPassword, setShowPassword] = useState(false);
+    const navigate=useNavigate()
 
     const [formData, setFormData] = useState({
         email: "",
@@ -29,6 +30,10 @@ const LoginPage = () => {
             const data = await axios.post("http://localhost:5000/login", formData)
            toast.success(data.data.message)
             setFormData({ email: "", password: "" })
+            setTimeout(()=>{
+
+                navigate("/profile")
+            },1000)
         } catch (error) {
 
        toast.error(error.response.data.message)

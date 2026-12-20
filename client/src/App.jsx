@@ -8,6 +8,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import EmailVerify from "./pages/EmailVerify"
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import NewPasswordPage from './pages/NewPasswordPage';
+import ProfilePage from './pages/ProfilePage';
 const App = () => {
   const router = createBrowserRouter([
   {
@@ -19,7 +20,8 @@ const App = () => {
       {path:"*",Component:NotFoundPage},
       {path:"/email-verify/:id",Component:EmailVerify},
       {path:"/forgot-password",Component:ForgotPasswordPage},
-      {path:"/forgot-password/:id",Component:NewPasswordPage}
+      {path:"/forgot-password/:id",Component:NewPasswordPage},
+      {path:"/profile",Component:ProfilePage}
 
     ],
   },
