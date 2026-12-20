@@ -11,6 +11,7 @@ const EmailVerify = () => {
     const inputRefs = useRef([]);
     const navigate = useNavigate();
     const {id}=useParams()
+    
    
 
 
@@ -88,7 +89,7 @@ const EmailVerify = () => {
         try {
             // Replace with your actual resend OTP endpoint
             const response = await axios.post(
-                "http://localhost:5000/resend-otp"
+                "http://localhost:5000/resend-otp",{token:id}
             );
 
             toast.success(response.data.message);

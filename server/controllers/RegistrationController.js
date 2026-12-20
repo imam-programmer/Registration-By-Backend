@@ -78,7 +78,7 @@ const registrationController = async (req, res) => {
   const token=jwt.sign({
     name:data.name,
     email:data.email,
-  },"12345",{expiresIn:"1h"})
+  },"12345",{expiresIn:"1d"})
 
 
  

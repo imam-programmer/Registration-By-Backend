@@ -36,7 +36,7 @@ const loginController = async (req, res) => {
         verify: existing_data.verify,
       },
       process.env.JWT_TOKEN,
-      { expiresIn: "1h" },
+      { expiresIn: "1d" },
     );
 
     return res.status(200).json({

@@ -1,6 +1,7 @@
-const otpGenerator=require("otp-generator")
+const otpGenerator = require("otp-generator");
 const nodemailer = require("nodemailer");
-const User=require("../models/RegistrationModel")
+const User = require("../models/RegistrationModel");
+const jwt = require("jsonwebtoken");
 const transporter = nodemailer.createTransport({
   service: "gmail",
   port: 587,
@@ -10,24 +11,54 @@ const transporter = nodemailer.createTransport({
     pass: "ipqxwvnngggcxtsh",
   },
 });
-const ResendOtpController=async(req,res)=>{
-    
-const otp=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false,lowerCaseAlphabets:false,})
+const ResendOtpController = async (req, res) => {
+  const { token } = req.body;
 
+  if (!token) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid token",
+    });
+  }
 
-
-try {
-  const info = await transporter.sendMail({
-    from: '"Example Team" <team@example.com>', 
-    to: "alice@example.com, bob@example.com", 
-    subject: "Get OTP for verification", 
-    html: `<b>${otp}</b>`, 
+  const otp = otpGenerator.generate(6, {
+    upperCaseAlphabets: false,
+    specialChars: false,
+    lowerCaseAlphabets: false,
   });
+  const decoded = jwt.verify(token, "12345");
+  const exist_Data = await User.findOne({ email: decoded.email });
+  if (!exist_Data) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid token",
+    });
+  }
 
- 
-} catch (err) {
-  console.error("Error while sending mail:", err);
-}
-}
+  exist_Data.otp = otp;
+  exist_Data.save();
 
-module.exports=ResendOtpController
+  try {
+    const info = await transporter.sendMail({
+      from: "Md.Imam",
+      to: decoded.email,
+      subject: "Get OTP for verification",
+      html: `<h1>${otp}</h1>`,
+    });
+
+    return res.status(201).json({
+      success: true,
+      emailSent: true,
+      message: "Please check your email.",
+    });
+  } catch (err) {
+    console.error("Error while sending mail:", err);
+    return res.status(500).json({
+      success: false,
+      emailSent: false,
+      message: "Server Issue",
+    });
+  }
+};
+
+module.exports = ResendOtpController;

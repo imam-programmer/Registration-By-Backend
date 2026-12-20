@@ -20,7 +20,7 @@ if(decoded.email!==existing_data.email){
     next()
 
 }
-console.log(decoded)
+
 
 
 }
