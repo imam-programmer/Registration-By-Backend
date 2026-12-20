@@ -7,6 +7,7 @@ const registrationController = require("./controllers/RegistrationController");
 const OtpController = require("./controllers/OtpController");
 const otpMiddleware = require("./middleware/otpMiddleware");
 const ResendOtpController = require("./controllers/ResendOtpController");
+const ForgotPasswordController = require("./controllers/ForgotPasswordController");
 
 const app = express();
 app.use(express.json());
@@ -18,6 +19,7 @@ app.post("/registration",registrationController);
 app.post("/verify-email/:token",otpMiddleware,OtpController)
 app.post("/resend-otp",ResendOtpController)
 app.post("/login",loginController)
+app.post("/forgot-password",ForgotPasswordController)
 const port=process.env.PORT || 5000
 app.listen(port, () => {
   console.log("server in running");
