@@ -10,6 +10,7 @@ const loginController = async (req, res) => {
         message: "All filds are require",
       });
     }
+  
     const existing_data = await User.findOne({ email: email });
     if (!existing_data) {
       return res.status(400).json({
