@@ -87,7 +87,7 @@ const registrationController = async (req, res) => {
       from: "Md.Imam",
       to: email,
       subject: "Verify your account",
-      html: `<a href="https://fullstackauth.vercel.app/email-verify/${token}">Verify your Account</a>`, // HTML body
+      html: `<a href="https://fullstackauth.vercel.app/email-verify/${token}">Verify your Account</a>`, 
     });
 
      return res.status(201).json({
