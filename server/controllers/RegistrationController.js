@@ -11,8 +11,8 @@ const transporter = nodemailer.createTransport({
   port: 587,
   secure: false,
   auth: {
-    user: "imamprogrammer09@gmail.com",
-    pass: "ipqxwvnngggcxtsh",
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
   },
 });
 const registrationController = async (req, res) => {
