@@ -26,7 +26,7 @@ const ResendOtpController = async (req, res) => {
     specialChars: false,
     lowerCaseAlphabets: false,
   });
-  const decoded = jwt.verify(token, "12345");
+  const decoded = jwt.verify(token, process.env.JWT_REGISTER);
   const exist_Data = await User.findOne({ email: decoded.email });
   if (!exist_Data) {
     return res.status(400).json({

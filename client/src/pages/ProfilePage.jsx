@@ -129,6 +129,8 @@ const ProfilePage = () => {
         cardRef.current.style.setProperty("--ry", "0deg");
     };
 
+    const isVerified = user?.verify === true || user?.verify === "verified";
+
     const handleCopy = async () => {
         try {
             await navigator.clipboard.writeText(user.email);
@@ -224,6 +226,31 @@ const ProfilePage = () => {
                                         {typed}
                                         <span className="text-cyan-400 [animation:blink_1s_step-end_infinite]">|</span>
                                     </p>
+
+                                    {/* Verified / Not verified badge */}
+                                    {user && (
+                                        <div
+                                            className={`mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold tracking-[0.2em] ${
+                                                isVerified
+                                                    ? "border-emerald-400/50 bg-emerald-400/10 text-emerald-300 shadow-[0_0_20px_rgba(52,211,153,0.4)]"
+                                                    : "border-rose-400/50 bg-rose-400/10 text-rose-300 shadow-[0_0_20px_rgba(251,113,133,0.4)]"
+                                            }`}
+                                        >
+                                            <span className="relative flex h-2 w-2">
+                                                <span
+                                                    className={`absolute inline-flex h-full w-full animate-ping rounded-full ${
+                                                        isVerified ? "bg-emerald-400" : "bg-rose-400"
+                                                    }`}
+                                                />
+                                                <span
+                                                    className={`relative inline-flex h-2 w-2 rounded-full ${
+                                                        isVerified ? "bg-emerald-400" : "bg-rose-400"
+                                                    }`}
+                                                />
+                                            </span>
+                                            {isVerified ? "VERIFIED" : "NOT VERIFIED"}
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* Details */}

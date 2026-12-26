@@ -3,7 +3,7 @@ const User = require("../models/RegistrationModel");
 const profileController = async (req, res) => {
   try {
     const user = await User.findOne({ email: req.user.email }).select(
-      "name email",
+      "name email verify",
     );
 
     if (!user) {

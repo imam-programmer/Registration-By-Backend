@@ -9,7 +9,7 @@ if(!token){
     })
 }
 
-const decoded=jwt.verify(token,"12345")
+const decoded=jwt.verify(token,process.env.JWT_REGISTER)
 const existing_data=await User.findOne({email:decoded.email})
 if(decoded.email!==existing_data.email){
     return res.status(400).json({
