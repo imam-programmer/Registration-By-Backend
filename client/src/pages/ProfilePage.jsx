@@ -72,7 +72,7 @@ const ProfilePage = () => {
 
         const fetchProfile = async () => {
             try {
-                const { data } = await axios.get("http://localhost:5000/profile", {
+                const { data } = await axios.get("https://auth-backend-en87.vercel.app/profile", {
                     headers: { Authorization: `Bearer ${token}` },
                     signal: controller.signal,
                 });

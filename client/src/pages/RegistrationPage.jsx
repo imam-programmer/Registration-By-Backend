@@ -69,7 +69,7 @@ const RegistrationPage = () => {
 
         setSubmitting(true);
         try {
-            const { data } = await axios.post("http://localhost:5000/registration", formData);
+            const { data } = await axios.post("https://auth-backend-en87.vercel.app/registration", formData);
             toast.success(data.message);
             setFormData(emptyForm);
             setTimeout(() => navigate("/login"), 2000);

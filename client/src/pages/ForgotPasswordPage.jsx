@@ -65,7 +65,7 @@ const ForgotPasswordPage = () => {
 
         try {
             setLoading(true);
-            const res = await axios.post("http://localhost:5000/forgot-password", { email });
+            const res = await axios.post("https://auth-backend-en87.vercel.app/forgot-password", { email });
             toast.success(res.data.message);
             setSentTo(email);
             setEmail("");

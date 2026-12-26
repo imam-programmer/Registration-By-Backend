@@ -106,7 +106,7 @@ const EmailVerify = () => {
 
         try {
             setStatus("loading");
-            const response = await axios.post(`http://localhost:5000/verify-email/${id}`, {
+            const response = await axios.post(`https://auth-backend-en87.vercel.app/verify-email/${id}`, {
                 otp: otp.join(""),
             });
             setStatus("success");
@@ -121,7 +121,7 @@ const EmailVerify = () => {
 
     const handleResend = async () => {
         try {
-            const response = await axios.post("http://localhost:5000/resend-otp", { token: id });
+            const response = await axios.post("https://auth-backend-en87.vercel.app/resend-otp", { token: id });
             toast.success(response.data.message);
             setOtp(emptyOtp());
             setCooldown(30);

@@ -103,7 +103,7 @@ const NewPasswordPage = () => {
 
         try {
             setStatus("loading");
-            const res = await axios.post(`http://localhost:5000/forgot-password/${token}`, formData);
+            const res = await axios.post(`https://auth-backend-en87.vercel.app/forgot-password/${token}`, formData);
             setStatus("success");
             toast.success(res.data.message);
             setTimeout(() => navigate("/login"), 2000);
