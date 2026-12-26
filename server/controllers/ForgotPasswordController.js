@@ -42,7 +42,7 @@ const ForgotPasswordController = async (req, res) => {
       from: "Md.Imam",
       to: email,
       subject: "Reset Password",
-      html: `<a href="http://localhost:5173/forgot-password/${token}">Click here for reset password</a>`, // HTML body
+      html: `<a href="https://fullstackauth.vercel.app/forgot-password/${token}">Click here for reset password</a>`, // HTML body
     });
     res.status(200).json({
       success:true,

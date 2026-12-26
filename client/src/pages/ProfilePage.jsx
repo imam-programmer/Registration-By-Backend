@@ -100,7 +100,7 @@ const ProfilePage = () => {
     useEffect(() => {
         if (!user?.name) return;
 
-        const text = `Welcome back, ${user.name} ✨`;
+        const text = `Welcome back, ${user.name}`;
         let i = 0;
         const timer = setInterval(() => {
             i += 1;
